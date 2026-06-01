@@ -1,0 +1,6 @@
+-- Implemented in claims_denials_rcm.simulate_denials.
+-- Required output columns:
+-- claim_id, issuer_name, plan_name, provider_name, service_line,
+-- denial_reason_category, denied_amount, recoverable_amount,
+-- expected_recovery_probability, expected_recovery_value,
+-- days_since_denial, priority_score, recommended_action.

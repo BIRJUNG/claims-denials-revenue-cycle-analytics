@@ -1,0 +1,10 @@
+-- Quality checks are materialized to dq.quality_results by claims_denials_rcm.simulate_denials.
+-- Key assertions:
+-- 1. Benchmark claims received >= claims denied.
+-- 2. Denial rates are between 0 and 1.
+-- 3. Every denied claim has exactly one denial reason.
+-- 4. Every appeal maps to a denial.
+-- 5. Work queue priority score and recommended action are populated.
+-- 6. High-confidence underpayment rows retain rate source and confidence.
+-- 7. Simulation calibration error stays within configured tolerance.
+-- 8. Source registry marks no PHI.

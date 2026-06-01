@@ -1,0 +1,30 @@
+project:
+  name: "Claims Denials, Appeals & Revenue Cycle Intelligence Platform"
+  mode: "portfolio_mvp"
+  random_seed: 42
+
+paths:
+  database: "data/processed/revenue_cycle.duckdb"
+  raw_dir: "data/raw"
+  interim_dir: "data/interim"
+  processed_dir: "data/processed"
+  powerbi_exports: "powerbi/exports"
+  reports_dir: "reports"
+  blueprint: "docs/Claims_Denials_Revenue_Cycle_Analytics_Blueprint.md"
+
+simulation:
+  benchmark_year: 2024
+  plan_year: 2026
+  claim_count: 3500
+  member_count: 700
+  provider_count: 120
+  calibration_tolerance_pct_points: 2.0
+  high_confidence_rate_threshold: 0.75
+
+models:
+  test_size: 0.25
+  top_k_share: 0.10
+
+exports:
+  csv: true
+  parquet: false
