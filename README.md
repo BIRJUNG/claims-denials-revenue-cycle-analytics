@@ -118,7 +118,7 @@ The included workflow `.github/workflows/deploy-pages.yml` will:
 4. Build the static dashboard
 5. Publish the dashboard to GitHub Pages
 
-After pushing, go to **GitHub → Settings → Pages → Build and deployment → GitHub Actions**.
+After pushing, go to **GitHub -> Settings -> Pages -> Build and deployment -> GitHub Actions**.
 
 ## Source Strategy
 
