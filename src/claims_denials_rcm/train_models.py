@@ -30,8 +30,12 @@ class ModelResult:
 
 def _preprocessor(df: pd.DataFrame, target: str) -> tuple[ColumnTransformer, list[str], list[str]]:
     feature_cols = [c for c in df.columns if c not in {target, "entity_key", "entity_id"}]
-    categorical = [c for c in feature_cols if df[c].dtype == "object" or str(df[c].dtype) == "category"]
-    numeric = [c for c in feature_cols if c not in categorical]
+    numeric = [
+        c
+        for c in feature_cols
+        if pd.api.types.is_numeric_dtype(df[c]) or pd.api.types.is_bool_dtype(df[c])
+    ]
+    categorical = [c for c in feature_cols if c not in numeric]
     preprocessor = ColumnTransformer(
         transformers=[
             ("num", Pipeline([("imputer", SimpleImputer(strategy="median")), ("scaler", StandardScaler())]), numeric),

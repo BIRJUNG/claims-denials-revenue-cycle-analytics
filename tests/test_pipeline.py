@@ -3,9 +3,11 @@ from __future__ import annotations
 from pathlib import Path
 
 import duckdb
+import pandas as pd
 import yaml
 
 from claims_denials_rcm import build_warehouse, export_powerbi, ingest, simulate_denials
+from claims_denials_rcm.train_models import _preprocessor
 from scripts import build_static_dashboard
 
 
@@ -60,3 +62,17 @@ def test_warehouse_simulation_and_export_smoke(tmp_path: Path) -> None:
     dashboard_path = build_static_dashboard.build(str(config), tmp_path / "dist")
     assert dashboard_path.exists()
     assert "Denial Recovery Work Queue" in dashboard_path.read_text(encoding="utf-8")
+
+
+def test_model_preprocessor_treats_pandas_string_dtype_as_categorical() -> None:
+    df = pd.DataFrame(
+        {
+            "claim_type": pd.Series(["Professional", "Institutional"], dtype="string"),
+            "allowed_amount": [100.0, 250.0],
+            "denied_flag": [0, 1],
+        }
+    )
+
+    _, _, ordered_columns = _preprocessor(df, "denied_flag")
+
+    assert ordered_columns == ["claim_type", "allowed_amount"]
