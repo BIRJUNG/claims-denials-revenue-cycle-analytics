@@ -7,7 +7,7 @@ import duckdb
 import pandas as pd
 import yaml
 
-from claims_denials_rcm import build_warehouse, export_powerbi, ingest, release, simulate_denials
+from claims_denials_rcm import build_warehouse, export_powerbi, ingest, release, simulate_denials, sql_analytics, train_models
 from claims_denials_rcm.train_models import _preprocessor
 from scripts import build_static_dashboard
 
@@ -47,6 +47,7 @@ def test_warehouse_simulation_and_export_smoke(tmp_path: Path) -> None:
     ingest.run(str(config))
     build_warehouse.run(str(config))
     simulate_denials.run(str(config))
+    train_models.run(str(config))
     export_powerbi.run(str(config))
 
     con = duckdb.connect(str(tmp_path / "revenue_cycle.duckdb"))
@@ -60,6 +61,9 @@ def test_warehouse_simulation_and_export_smoke(tmp_path: Path) -> None:
         con.close()
 
     assert (tmp_path / "exports" / "mart_mart_denial_work_queue.csv").exists()
+    sql_summary_path = sql_analytics.run(str(config))
+    sql_summary = json.loads(sql_summary_path.read_text(encoding="utf-8"))
+    assert {item["name"] for item in sql_summary} >= {"payer_friction_leaders", "denial_recovery_work_queue"}
     manifest_path = release.run(str(config))
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     assert manifest["quality"]["status"] == "PASS"

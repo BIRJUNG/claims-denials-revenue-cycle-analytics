@@ -12,7 +12,7 @@ if str(PROJECT_ROOT) not in sys.path:
 
 import argparse
 
-from claims_denials_rcm import build_warehouse, export_powerbi, ingest, release, simulate_denials, train_models
+from claims_denials_rcm import build_warehouse, export_powerbi, ingest, release, simulate_denials, sql_analytics, train_models
 
 
 DEFAULT_CONFIG = "config/project.yml"
@@ -25,6 +25,7 @@ def run(config_path: str = DEFAULT_CONFIG) -> None:
         ("simulation", simulate_denials.run),
         ("models", train_models.run),
         ("exports", export_powerbi.run),
+        ("SQL analytics", sql_analytics.run),
         ("release manifest", release.run),
     ]
     for name, step in steps:

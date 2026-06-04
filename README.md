@@ -21,6 +21,7 @@ Where are claims being denied, appealed, delayed, underpaid, or lost, and what o
 - Denial and appeal simulation with deterministic rules and benchmark calibration
 - Revenue leakage, denial work queue, payer scorecard, service-line denial, appeal, and underpayment marts
 - Denial risk and appeal success scoring models
+- Named SQL analytics in `sql/07_analytics/revenue_cycle_portfolio_queries.sql`
 - CSV exports for Power BI in `powerbi/exports/`
 - Static HTML dashboard in `dist/index.html`
 - Release manifest in `reports/release_manifest.json`
@@ -110,6 +111,7 @@ Validated result:
 
 Power BI and dashboard CSV exports are written to `powerbi/exports/`.
 The release manifest records output paths, row counts, quality status, model metrics, and the expected GitHub Pages URL.
+The SQL analytics pack runs against the DuckDB warehouse and writes query outputs to `reports/sql_analytics/`.
 
 ## GitHub Pages Deployment
 

@@ -42,6 +42,8 @@ def run(config_path: str) -> Path:
             "duckdb_warehouse": _relative(cfg.database_path, cfg.root),
             "powerbi_export_dir": _relative(cfg.powerbi_exports_path, cfg.root),
             "release_manifest": _relative(manifest_path, cfg.root),
+            "sql_analytics_summary": _relative(reports_dir / "sql_analytics_summary.json", cfg.root),
+            "sql_analytics_dir": _relative(reports_dir / "sql_analytics", cfg.root),
         },
         "quality": quality,
         "record_counts": row_counts,
