@@ -1,12 +1,13 @@
 from __future__ import annotations
 
 from pathlib import Path
+import json
 
 import duckdb
 import pandas as pd
 import yaml
 
-from claims_denials_rcm import build_warehouse, export_powerbi, ingest, simulate_denials
+from claims_denials_rcm import build_warehouse, export_powerbi, ingest, release, simulate_denials
 from claims_denials_rcm.train_models import _preprocessor
 from scripts import build_static_dashboard
 
@@ -59,6 +60,10 @@ def test_warehouse_simulation_and_export_smoke(tmp_path: Path) -> None:
         con.close()
 
     assert (tmp_path / "exports" / "mart_mart_denial_work_queue.csv").exists()
+    manifest_path = release.run(str(config))
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    assert manifest["quality"]["status"] == "PASS"
+    assert manifest["record_counts"]["mart.mart_denial_work_queue"] > 0
     dashboard_path = build_static_dashboard.build(str(config), tmp_path / "dist")
     assert dashboard_path.exists()
     assert "Denial Recovery Work Queue" in dashboard_path.read_text(encoding="utf-8")

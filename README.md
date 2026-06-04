@@ -23,6 +23,7 @@ Where are claims being denied, appealed, delayed, underpaid, or lost, and what o
 - Denial risk and appeal success scoring models
 - CSV exports for Power BI in `powerbi/exports/`
 - Static HTML dashboard in `dist/index.html`
+- Release manifest in `reports/release_manifest.json`
 - Portfolio documentation, data dictionary, KPI dictionary, model cards, and case study
 - GitHub Actions workflow for testing and GitHub Pages deployment
 
@@ -105,8 +106,10 @@ Validated result:
 - `ml.appeal_success_scores`
 - `ml.model_metrics`
 - `dq.quality_results`
+- `reports/release_manifest.json`
 
 Power BI and dashboard CSV exports are written to `powerbi/exports/`.
+The release manifest records output paths, row counts, quality status, model metrics, and the expected GitHub Pages URL.
 
 ## GitHub Pages Deployment
 

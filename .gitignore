@@ -21,6 +21,7 @@ powerbi/exports/*
 !powerbi/exports/.gitkeep
 reports/figures/*
 !reports/figures/.gitkeep
+reports/release_manifest.json
 
 # Power BI local temp/cache files
 *.pbix
